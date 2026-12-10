@@ -1,0 +1,62 @@
+<title>DSX</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/volume.css">
+<link rel="stylesheet" href="css/header.css">
+<link rel="stylesheet" href="css/rail.css">
+<link rel="stylesheet" href="css/stage.css">
+<link rel="stylesheet" href="css/welcome.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/panels.css">
+<link rel="stylesheet" href="css/overlays.css">
+<link rel="stylesheet" href="css/help.css">
+<link rel="stylesheet" href="css/pad.css">
+<link rel="stylesheet" href="css/responsive.css">
+
+<!-- @include partials/icons.html -->
+
+<div class="shell" id="shell">
+    <!-- @include partials/header.html -->
+    <input id="rom" type="file" accept=".nds,.NDS" hidden>
+    <div class="stage" id="stage">
+        <!-- @include partials/screens.html -->
+        <!-- @include partials/welcome.html -->
+
+      <aside class="panel" id="panel">
+        <div class="phead"><button class="lang" id="lang" aria-label="Langue"><svg class="i"><use href="#i-globe"/></svg><b id="langc">EN</b></button><h2 id="ptitle">Jeu</h2><button class="x" id="pclose" aria-label="Fermer le panneau"><svg class="i"><use href="#i-x"/></svg></button></div>
+        <!-- @include partials/panel-game.html -->
+        <!-- @include partials/panel-settings.html -->
+      </aside>
+      <!-- @include partials/overlays.html -->
+      <!-- @include partials/help.html -->
+      <!-- @include partials/controls.html -->
+    </div>
+</div>
+<div id="ejs"><canvas id="gl" width="512" height="768"></canvas></div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="core/desmume_libretro.js"></script>
+<script src="js/state.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/rom-info.js"></script>
+<script src="js/emulator.js"></script>
+<script src="js/library.js"></script>
+<script src="js/playback.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/controls.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/input.js"></script>
+<script src="js/options.js"></script>
+<script src="js/render.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/files.js"></script>
+<script src="js/dialogs.js"></script>
+<script src="js/about.js"></script>
+<script src="js/states.js"></script>
+<script src="js/perf.js"></script>
+<script src="js/main.js"></script>

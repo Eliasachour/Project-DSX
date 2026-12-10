@@ -1,0 +1,11 @@
+        <div class="pane" data-p="lib">
+          <div class="cover" id="cover"><span class="ring"><canvas id="icon" width="32" height="32"></canvas></span><div class="cvt"><small class="gs" id="gstate">En attente</small><b id="gname">Aucune ROM chargée</b><small id="gmeta">Charge une ROM pour commencer</small></div><time id="gtime">00:00</time></div>
+          <div class="subtabs" role="tablist" data-for="lib">
+            <button role="tab" data-s="states">États</button><button role="tab" data-s="lib">Jeux</button></div>
+          <div class="sub" data-sub="states"><div class="group"><div class="slots" id="slots"></div>
+            <p class="hint">Gardés dans ce navigateur, par jeu. F5 sauve dans le dernier slot utilisé, F8 le charge. L'icône sur la vignette télécharge l'état.</p></div></div>
+          <div class="sub" data-sub="lib" hidden><div class="group">
+            <button class="btn" id="addRom"><svg class="i" style="width:18px;height:18px"><use href="#i-plus"/></svg>Ajouter une ROM</button>
+            <div class="lib" id="lib"></div>
+            <p class="hint">Les ROM sont rangées dans ce navigateur.</p></div></div>
+        </div>

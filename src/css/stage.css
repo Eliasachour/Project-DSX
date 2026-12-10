@@ -1,0 +1,16 @@
+/* Scène : écrans DS, fond, filtres. */
+.stage{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(90% 85% at 0% 0%,color-mix(in srgb,var(--a1) var(--tintp,0%),transparent),transparent 66%),radial-gradient(90% 85% at 100% 100%,color-mix(in srgb,var(--a3) var(--tintp,0%),transparent),transparent 66%),var(--stage);border:1px solid var(--border);flex:1;min-height:0;display:grid;place-items:center;padding:18px 92px 18px;isolation:isolate}
+.stage.fs{padding-top:84px}
+.stage.fs .navwrap{top:98px;left:24px}
+.stage.padon{padding-bottom:calc(18px + var(--padh))}
+.stage:fullscreen{border-radius:0;border:0}
+.wall,.wall-dim{position:absolute;inset:-40px;z-index:0;background-size:cover;background-position:center}
+.wall-dim{inset:0;background:#000;opacity:0}
+.screens{position:relative;z-index:2;display:flex;align-items:center;justify-content:center}
+.scr{position:relative;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 0 0 7px var(--bez,#0a0a0d),0 0 0 8px var(--bez2,rgba(255,255,255,.08)),0 0 64px 6px color-mix(in srgb,var(--a2) var(--glowp,0%),transparent),var(--shadow);touch-action:none;transition:box-shadow .3s}
+.scr canvas{display:block;width:100%;height:100%}
+.scr.px canvas{image-rendering:pixelated}
+.scr.bottom{cursor:crosshair}
+.fx{position:absolute;inset:0;pointer-events:none}
+.scr[data-filter=lcd] .fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.28) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px)}
+.scr[data-filter=crt] .fx{background:repeating-linear-gradient(0deg,rgba(0,0,0,.32) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%)}

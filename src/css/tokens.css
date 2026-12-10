@@ -1,0 +1,20 @@
+/* Jetons de design : couleurs, ombres, polices (clair / sombre). */
+:root{
+  --bg:#FAFAFB; --surface:#FFFFFF; --surface2:#F1F1F5; --border:#E2E2E9;
+  --text:#121216; --soft:#3A3A45; --muted:#6B6B78;
+  --a1:#FF9A3D; --a2:#F03E78; --a3:#7A5CFA; --acc:color-mix(in srgb,var(--a2) 72%,#000); --on-acc:#FFFFFF;
+  --grad:linear-gradient(45deg,var(--a1),var(--a2) 55%,var(--a3));
+  --stage:#ECECF2; --shadow:0 12px 32px rgba(18,18,40,.16);
+  --glass:rgba(255,255,255,.5); --glass-b:rgba(255,255,255,.8); --glass-sh:0 14px 34px rgba(20,20,50,.2),inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.4);
+  --ui:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif; --disp:'Sora','DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#07070A; --surface:#111116; --surface2:#1B1B22; --border:#2A2A33;
+  --text:#F4F4F8; --soft:#CFCFD9; --muted:#9A9AA8;
+  --acc:color-mix(in srgb,var(--a2) 78%,#fff); --on-acc:#14060B; --stage:#0C0C11; --shadow:0 12px 32px rgba(0,0,0,.6);
+  --glass:rgba(40,40,52,.46); --glass-b:rgba(255,255,255,.17); --glass-sh:0 16px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#07070A; --surface:#111116; --surface2:#1B1B22; --border:#2A2A33;
+  --text:#F4F4F8; --soft:#CFCFD9; --muted:#9A9AA8;
+  --acc:color-mix(in srgb,var(--a2) 78%,#fff); --on-acc:#14060B; --stage:#0C0C11; --shadow:0 12px 32px rgba(0,0,0,.6);
+  --glass:rgba(40,40,52,.46); --glass-b:rgba(255,255,255,.17); --glass-sh:0 16px 38px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.05); color-scheme:dark}

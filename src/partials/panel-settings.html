@@ -1,0 +1,44 @@
+        <div class="pane" data-p="settings" hidden>
+          <div class="subtabs" role="tablist" data-for="settings">
+            <button role="tab" data-s="screens">Écrans</button><button role="tab" data-s="style">Style</button><button role="tab" data-s="wall">Fond</button><button role="tab" data-s="keys">Touches</button><button role="tab" data-s="adv">Avancé</button></div>
+          <div class="sub" data-sub="screens">
+            <div class="group"><h3>Disposition</h3><div class="seg" id="segLayout">
+              <button class="btn" data-v="vertical">Vertical</button><button class="btn" data-v="side">Côte à côte</button><button class="btn" data-v="bigtop">Grand haut</button></div></div>
+            <div class="group"><h3>Filtre</h3><div class="seg" id="segFilter">
+              <button class="btn" data-v="sharp">Net</button><button class="btn" data-v="smooth">Lissé</button><button class="btn" data-v="lcd">LCD</button><button class="btn" data-v="crt">CRT</button></div></div>
+            <div class="group"><h3>Taille</h3>
+              <div class="field"><label for="size">Taille <output id="sizeO"></output></label><input id="size" type="range" min="40" max="100" step="1"></div>
+              <div class="field"><label for="gap">Écart entre écrans <output id="gapO"></output></label><input id="gap" type="range" min="0" max="80" step="1"></div></div>
+          </div>
+          <div class="sub" data-sub="style" hidden>
+            <div class="group"><h3>Palette</h3><div class="pals" id="pals"></div>
+              <div class="cust" id="cust"><input type="color" id="c1" aria-label="Couleur de début"><input type="color" id="c2" aria-label="Couleur du milieu"><input type="color" id="c3" aria-label="Couleur de fin"><span>Tes trois couleurs</span></div></div>
+            <div class="group"><h3>Ambiance</h3>
+              <div class="field"><label for="glow">Halo autour des écrans <output id="glowO"></output></label><input id="glow" type="range" min="0" max="100"></div>
+              <div class="field"><label for="tint">Teinte du fond <output id="tintO"></output></label><input id="tint" type="range" min="0" max="100"></div>
+              <label class="opt"><span>Cadre coloré<small>Le contour des écrans reprend la palette.</small></span><input type="checkbox" class="sw" id="optFrame"></label></div>
+          </div>
+          <div class="sub" data-sub="wall" hidden>
+            <div class="group"><h3>Image</h3><div class="wprev" id="wprev">Aucune image</div>
+              <div class="seg"><button class="btn" id="wallPick">Choisir une image</button><button class="btn" id="wallClear">Retirer</button></div>
+              <input id="wallFile" type="file" accept="image/*" hidden></div>
+            <div class="group"><h3>Réglages</h3>
+              <div class="field"><label for="blur">Flou <output id="blurO"></output></label><input id="blur" type="range" min="0" max="100"></div>
+              <div class="field"><label for="darken">Assombrir <output id="darkenO"></output></label><input id="darken" type="range" min="0" max="90"></div></div>
+          </div>
+          <div class="sub" data-sub="keys" hidden><div class="group"><div class="keys" id="keys"></div>
+            <div class="seg"><button class="btn sm" id="keysReset">Valeurs par défaut</button></div>
+            <p class="hint">Clique une touche puis appuie sur la nouvelle. L'écran du bas se joue au doigt ou à la souris.</p></div></div>
+          <div class="sub" data-sub="adv" hidden><div class="group"><h3>Son</h3>
+              <div class="field"><label for="volS">Volume <output id="volO"></output></label><input id="volS" type="range" min="0" max="100"></div>
+              <label class="opt"><span>Muet<small>Raccourci : M</small></span><input type="checkbox" class="sw" id="optMute"></label></div><div class="group">
+            <label class="opt"><span>Pause auto à l'ouverture du panneau<small>Le jeu reprend à la fermeture.</small></span><input type="checkbox" class="sw" id="optPause"></label>
+            <label class="opt"><span>Masquer la barre en jouant<small>Elle revient au moindre mouvement de souris.</small></span><input type="checkbox" class="sw" id="optHide"></label>
+            <label class="opt"><span>Touches tactiles<small>Croix, A B X Y, L R, Start, Select.</small></span><input type="checkbox" class="sw" id="optPad"></label>
+          </div>
+          <div class="group"><h3>Images par seconde</h3><canvas id="spark" width="600" height="120"></canvas></div>
+            <div class="group"><h3>Détails</h3><dl class="kv" id="kv"></dl></div>
+            <p class="note">Core DeSmuME (EmulatorJS 4.2.3, GPL-2.0) en WebAssembly. Rendu natif 256×192, sans upscale interne.</p>
+            <div class="seg"><button class="btn sm" id="aboutBtn">Licence et crédits</button></div>
+          </div>
+        </div>
