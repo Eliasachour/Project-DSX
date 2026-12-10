@@ -9,7 +9,7 @@ const EN = {
   'Couper ou rétablir le son':'Mute or unmute','Muet (M)':'Mute (M)','Volume':'Volume','Son coupé':'Muted','muet':'muted','Muet':'Mute','Raccourci : M':'Shortcut: M',
   'Fermer cette fiche':'Close this card','Fermer':'Close','Bienvenue sur':'Welcome to','Ta DS, directement dans ton navigateur.':'Your DS, right in your browser.',
   "Glisse un fichier .nds n'importe où sur la page, ou choisis-le ci-dessous pour lancer ta première partie.":'Drop an .nds file anywhere on the page, or pick one below to start your first game.',
-  'Choisir un fichier':'Choose a file','Lancer la démo':'Launch the demo','Reprendre':'Resume','Reprendre la partie':'Resume game','Récents':'Recent',
+  'Choisir un fichier':'Choose a file','Choisir une ROM':'Select a ROM','Lancer la démo':'Launch the demo','Reprendre':'Resume','Reprendre la partie':'Resume game','Récents':'Recent',
   'Chargement du core…':'Loading core…','Core prêt.':'Core ready.','Chargement…':'Loading…',
   'Jouer':'Play','États':'States','Jeux':'Games','Jeu':'Game','Vide':'Empty','Sauver':'Save','Charger':'Load','Sauver dans…':'Save to…',
   'Télécharger cet état':'Download this state','Supprimer cet état':'Delete this state','Retirer de la bibliothèque':'Remove from library',

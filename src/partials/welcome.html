@@ -1,12 +1,19 @@
         <div class="welcome" id="welcome"><div>
+          <style>
+            /* Accueil : cadre un peu plus large et moins haut, espace en haut, sans cercle ni « core ready » */
+            .welcome>div{width:100%;max-width:500px;padding:34px 46px 28px}
+            .welcome h2{margin-top:4px!important}
+            .welcome .row{margin-top:24px!important}
+            .welcome #demo{display:none}      /* pas de démo */
+            .welcome .note{display:none}       /* « Core prêt. » masqué */
+          </style>
           <button class="x wclose" id="wclose" aria-label="Fermer cette fiche" title="Fermer"><svg class="i"><use href="#i-x"/></svg></button>
-          <span class="ring big"><span><svg class="i"><use href="#i-game"/></svg></span></span>
           <h2>Bienvenue sur <svg class="logo-inline" viewBox="0 0 650 246" role="img" aria-label="DSX"><use href="#dsx-logo"/></svg></h2>
           <p>Ta DS, directement dans ton navigateur.</p>
           <p class="blabla">Glisse un fichier .nds n'importe où sur la page, ou choisis-le ci-dessous pour lancer ta première partie.</p>
           <div class="row">
-            <button class="btn pri" id="open2">Choisir un fichier</button>
-            <button class="btn" id="demo">Lancer la démo</button>
+            <button class="btn pri" id="open2">Choisir une ROM</button>
+            <button class="btn" id="demo" hidden>Lancer la démo</button>
           </div>
           <div class="wlib" id="wlib" hidden>
             <span class="wl">Reprendre</span>
