@@ -1,7 +1,8 @@
-<title>DSX</title>
+<title>DSx | The online Emulator</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjUxNiA3NSAyMzQgMjM0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImciIHgxPSIwIiB5MT0iMSIgeDI9IjEiIHkyPSIwIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRjlBM0QiLz48c3RvcCBvZmZzZXQ9Ii41NSIgc3RvcC1jb2xvcj0iI0YwM0U3OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdBNUNGQSIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjZykiIHRyYW5zZm9ybT0icm90YXRlKDQ1IDYzMyAxOTIpIiBkPSJNNjU4IDE2N1YxMzBBMTQgMTQgMCAwIDAgNjQ0IDExNkg2MjJBMTQgMTQgMCAwIDAgNjA4IDEzMFYxNjdINTcxQTE0IDE0IDAgMCAwIDU1NyAxODFWMjAzQTE0IDE0IDAgMCAwIDU3MSAyMTdINjA4VjI1NEExNCAxNCAwIDAgMCA2MjIgMjY4SDY0NEExNCAxNCAwIDAgMCA2NTggMjU0VjIxN0g2OTVBMTQgMTQgMCAwIDAgNzA5IDIwM1YxODFBMTQgMTQgMCAwIDAgNjk1IDE2N1oiLz48L3N2Zz4=">
 <meta name="claude:search" content="A Nintendo DS emulator that runs in the browser. Load your own .nds file, play with keyboard, gamepad or touch, save and import states, time runs with a speedrun stopwatch, take screenshots. Themeable glass interface with light and dark mode, English and French. Similar to DeSmuME or melonDS in a web page.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<style>#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f5f5f8}@media(prefers-color-scheme:dark){#boot{background:#101014}}</style>
+<style>#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f5f5f8}@media(prefers-color-scheme:dark){#boot{background:#101014}}.bootlogo{height:50px;width:auto}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
@@ -21,7 +22,7 @@
 
 <!-- @include partials/icons.html -->
 
-<div id="boot"><svg class="bootlogo" viewBox="0 0 650 246" aria-label="DSX"><use href="#dsx-logo"/></svg></div>
+<div id="boot"><svg class="bootlogo" width="132" height="50" viewBox="0 0 650 246" aria-label="DSX"><use href="#dsx-logo"/></svg></div>
 <div class="shell" id="shell">
     <!-- @include partials/header.html -->
     <input id="rom" type="file" accept=".nds,.NDS" hidden>
