@@ -10,6 +10,12 @@ addEventListener('keydown', e=>{
     if (e.code==='KeyP'){ e.preventDefault(); $('pause').click(); return; }
     if (e.code==='KeyH'){ e.preventDefault(); $('compact').click(); return; }
     if (e.code==='KeyF'){ e.preventDefault(); $('full').click(); return; }
+    if (!e.repeat){
+      if (e.code==='KeyT' && !e.shiftKey){ e.preventDefault(); if($('chrono').hidden) chOpen(true); chGo(); return; }
+      if (e.code==='KeyL'){ e.preventDefault(); chLap(); return; }
+      if (e.code==='KeyR' && e.shiftKey){ e.preventDefault(); chReset(false); return; }
+      if (e.code==='KeyI'){ e.preventDefault(); shot(); return; }
+    }
     if (e.key==='?'){ e.preventDefault(); showHelp($('help').hidden); return; }
   }
   if (e.code==='Escape' && !$('help').hidden){ showHelp(false); return; }

@@ -1,6 +1,6 @@
 /* Carte « En cours », boutons du haut, fast-forward, logo. */
 .logo.br{position:absolute;right:max(12px,env(safe-area-inset-right,0px));bottom:8px;margin:0;z-index:5;padding:6px 8px;border:0;border-radius:14px;background:none;cursor:pointer;opacity:.85;transition:opacity .25s,transform .25s}
-.logo.br svg{display:block;height:36px;width:auto}
+.logo.br svg{display:block;height:30px;width:auto}
 .logo.br:hover{opacity:1}
 .logo-inline{height:28px;width:auto;vertical-align:-7px;margin-left:2px}
 #settb{margin-left:auto}
@@ -15,7 +15,6 @@
 .fmenu button:hover{border-color:var(--acc);color:var(--acc)}
 .fmenu button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
 .np{flex:none;width:416px;min-width:0;cursor:pointer;display:flex;align-items:center;gap:14px;padding:8px 22px 8px 8px;transition:width .4s cubic-bezier(.4,0,.2,1),gap .4s cubic-bezier(.4,0,.2,1),padding .4s cubic-bezier(.4,0,.2,1),border-color .25s,background .25s,box-shadow .2s;background:var(--surface);border:1.5px solid var(--border);border-radius:999px}
-.np:not([data-state=idle]){border-color:color-mix(in srgb,var(--a2) 55%,var(--border))}
 .np .ring{padding:2px}
 .np .ring canvas{width:46px;height:46px;image-rendering:pixelated;border:2px solid var(--surface);border-radius:50%;background:var(--surface2);display:block}
 .np[data-state=idle] .ring{background:var(--border)}
@@ -27,7 +26,6 @@
 .top.float .np:hover{background:color-mix(in srgb,var(--acc) 14%,var(--surface))}
 .top.float .tbtn:hover{background:color-mix(in srgb,var(--acc) 14%,var(--surface));color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--border))}
 .top.float .np:not([data-state=idle]):hover{border-color:var(--a2)}
-.top.float .np:not([data-state=idle]){border-color:color-mix(in srgb,var(--a2) 60%,var(--glass-b))}
 .npt{flex:1;min-width:0;overflow:hidden;transition:opacity .25s;display:flex;flex-direction:column;line-height:1.2}
 .npt small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 10.5px var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .np[data-state=playing] .npt small{color:var(--acc)}
@@ -42,3 +40,4 @@
 .tbtn svg{width:22px;height:22px}
 .title{flex:1;min-width:0;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .title b{color:var(--text);font-weight:600}
+.tbtn{color:var(--acc)}

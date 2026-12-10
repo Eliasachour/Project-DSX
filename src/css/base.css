@@ -6,3 +6,9 @@ body{background:var(--bg);color:var(--text);font:14px/1.45 var(--ui);padding-blo
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* Écran de chargement : masque la mise en page tant que l'app n'est pas prête */
+#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:var(--bg);transition:opacity .45s ease}
+#boot.gone{opacity:0;pointer-events:none}
+.bootlogo{height:52px;width:auto;animation:bootpulse 1.4s ease-in-out infinite}
+@keyframes bootpulse{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.bootlogo{animation:none}}

@@ -4,8 +4,14 @@
 #ejs{position:fixed;left:0;top:0;width:256px;height:384px;opacity:0;pointer-events:none;z-index:-1}
 #ejs canvas{width:256px;height:384px}
 /* badge pause, menu de slots, aide, manette tactile, accueil enrichi, options */
-.pbadge{position:absolute;z-index:6;top:14px;left:50%;transform:translateX(-50%);padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);font:600 11px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
-.stage.fs .pbadge{top:84px}
+/* Pastilles d'état, empilées sur le côté droit */
+.statr{position:absolute;z-index:33;left:74px;bottom:12px;min-height:50px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:6px;pointer-events:none}
+.stage.fs .statr{left:86px;bottom:24px}
+.spill{padding:6px 14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font:600 11px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--soft);white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.spill[hidden]{display:none}
+.vpill{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 40%,var(--border));opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s}
+.vpill.show{opacity:1;transform:none}
+
 .qmenu{position:absolute;z-index:31;display:grid;grid-template-columns:repeat(3,38px);gap:6px;padding:8px;border-radius:18px;background:color-mix(in srgb,var(--surface) 88%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);box-shadow:0 10px 28px rgba(0,0,0,.2)}
 .qmenu button{height:38px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);font-weight:600}
 .qmenu button.full{border-color:var(--acc);color:var(--acc)}

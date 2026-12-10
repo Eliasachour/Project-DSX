@@ -9,12 +9,14 @@ DSx wraps the [DeSmuME](https://github.com/TASEmulators/desmume) core, compiled 
 ## Features
 
 - **Play in the browser**: drag an `.nds` file onto the page, or pick one from your computer.
-- **Save states**: 6 slots per game, with thumbnails. Export a state to a file or delete it.
+- **Save states**: 6 slots per game, with thumbnails. Export a state to a file, import it back, or delete it.
 - **Game library**: your ROMs are kept in the browser (IndexedDB), with last played time and a resume card.
 - **Screen layouts**: vertical, side by side, or big top screen, with adjustable size and gap.
 - **Display filters**: sharp, smooth, LCD and CRT.
 - **Themes**: color palettes, a custom three-color palette, light and dark mode, and a custom wallpaper with blur and dim.
-- **Controls**: remappable keyboard, mouse or touch on the bottom screen, and optional on-screen buttons for phones and tablets.
+- **Controls**: remappable keyboard, gamepad support with remappable buttons, mouse or touch on the bottom screen, and optional on-screen buttons for phones and tablets.
+- **Speedrun stopwatch**: millisecond timer in a window next to the screens, laps with split, total and delta against your personal best per game, CSV export, keyboard shortcuts (T start/stop, L lap, Shift+R reset).
+- **Screenshots**: press I to save both screens as a PNG.
 - **Playback**: pause, restart, fast-forward (x1 to x3), mute and volume, fullscreen.
 - **Languages**: English and French.
 
@@ -33,6 +35,8 @@ DSx wraps the [DeSmuME](https://github.com/TASEmulators/desmume) core, compiled 
 | Pause | P |
 | Quick save / quick load | F5 / F8 |
 | Mute | M |
+| Screenshot | I |
+| Stopwatch start/stop, lap, reset | T, L, Shift+R |
 | Fullscreen | F |
 | Hide the bar | H |
 | Help | ? |

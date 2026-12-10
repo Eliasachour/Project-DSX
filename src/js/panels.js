@@ -22,6 +22,7 @@ function applyPanel(){
   $('settb').setAttribute('aria-pressed', String(t==='settings'));
   if(t) $('ptitle').textContent = TITLES[t];
   applySubs();
+  if(typeof chPlace==='function' && !$('chrono').hidden){ layout(); }
   const open = !!t;
   if(booted && set.autoPause){ if(open && !paused){ autoPaused=true; setPaused(true); } else if(!open && autoPaused){ autoPaused=false; setPaused(false); } }
   else if(!open && autoPaused){ autoPaused=false; setPaused(false); } }
@@ -47,7 +48,7 @@ addEventListener('keydown', e=>{ if(e.code==='Escape' && !rebinding){ if(!fm.hid
 stageEl.addEventListener('pointerdown', e=>{
   if(!qm.hidden && !e.target.closest('.qmenu,#qsave')) qm.hidden=true;
   if(!fm.hidden && !e.target.closest('.fmenu,#ff')) fm.hidden=true;
-  if(!panelEl.hidden && !e.target.closest('.panel,.navwrap,.scr.bottom,.welcome>div,header,.pad,.qmenu,.help,.confirm')) closePanel(); });
+  if(!panelEl.hidden && !e.target.closest('.panel,.navwrap,.scr.bottom,.welcome>div,header,.pad,.qmenu,.help,.confirm,.chrono,.chrb')) closePanel(); });
 const kname = c => ({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Enter:'Entrée',Backspace:'Retour',Space:'Espace'})[c] || c.replace(/^(Key|Digit)/,'');
 const showHelp = (v)=>{ if(v){ const K=k=>`<kbd>${kname(keys[k])}</kbd>`; const arrows=['up','down','left','right'].every((k,i)=>keys[k]===['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'][i]);
   const row=(l,h)=>`<p><span>${l}</span><span class="hk">${h}</span></p>`;

@@ -10,7 +10,15 @@ function frame(){
   xT.drawImage(glc,0,0,w,h,0,0,w,h); xB.drawImage(glc,0,h,w,h,0,0,w,h);
 }
 function layout(){
-  const st=$('stage'), cs=getComputedStyle(st); const pc=getComputedStyle(st); const aw=st.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight)-18, ah=st.clientHeight-parseFloat(pc.paddingTop)-parseFloat(pc.paddingBottom)-18;
+  const st=$('stage');
+  // réserve de l'espace du chronomètre : à droite (vertical) ou en dessous (côte à côte), pour décaler l'émulateur
+  const chOpen = !$('chrono').hidden && !matchMedia('(max-width:860px)').matches;
+  const csp = Math.max(0, Math.min(120, +set.chSpace||0));
+  const cw=Math.max(220,Math.min(460,+set.chSize||320));
+  const prT=(chOpen && set.layout!=='side')?(cw+12+csp)+'px':'', pbT=(chOpen && set.layout==='side')?(cw+12+csp)+'px':'';
+  if(st.style.paddingRight!==prT) st.style.paddingRight=prT;
+  if(st.style.paddingBottom!==pbT) st.style.paddingBottom=pbT;
+  const pc=getComputedStyle(st); const aw=st.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight)-18, ah=st.clientHeight-parseFloat(pc.paddingTop)-parseFloat(pc.paddingBottom)-18;
   const gap=+set.gap, L=set.layout; const bw = L==='bigtop'?0.6:1;
   const W = L==='side'? 2+gap/100 : 1, Hh = (L==='side'? 0.75 : 0.75*(1+bw)+gap/100);
   // unités : 1 = largeur de l'écran haut ; l'écart est exprimé en fraction de cette largeur
@@ -21,5 +29,9 @@ function layout(){
   t.style.width = sw+'px'; t.style.height = sw*.75+'px';
   b.style.width = sw*bw+'px'; b.style.height = sw*.75*bw+'px';
   for(const s of [t,b]){ s.dataset.filter=set.filter; s.classList.toggle('px', set.filter!=='smooth'); }
+  if(typeof chLabels==='function') chLabels();
+  if(typeof sizeVol==='function') sizeVol();
+  if(typeof chPlace==='function' && !$('chrono').hidden) chPlace();
 }
 new ResizeObserver(layout).observe($('stage')); addEventListener('resize', layout);
+new ResizeObserver(()=>{ if(typeof chPlace==='function' && !$('chrono').hidden) chPlace(); }).observe($('screens'));

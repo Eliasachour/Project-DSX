@@ -24,11 +24,13 @@ function bootRom(u8, name){
   for (const id of ['pause','ff','reset','qsave']) $(id).disabled = false;
   setPauseUI();
   playMs = 0; lastTick = performance.now(); if(info.icon) $('npIcon').getContext('2d').putImageData(info.icon,0,0); npUI();
-  $('gname').textContent = info.title; $('gmeta').textContent = `${info.code||'—'} · ${(u8.length/1048576).toFixed(1)} Mo`;
-  if (info.icon){ $('icon').getContext('2d').putImageData(info.icon,0,0); }
+  coverUI();
   refreshSlots(); refreshLib(); layout(); $('stop').disabled=false;
   return true;
 }
+/* Carte du panneau Jeu : titre, code, taille et icône du jeu en cours (aussi après un arrêt puis une reprise). */
+function coverUI(){ if(!info) return; $('gname').textContent = info.title; $('gmeta').textContent = `${info.code||'—'} · ${(romBytes.length/1048576).toFixed(1)} Mo`;
+  for(const id of ['icon','npIcon']){ const c=$(id).getContext('2d'); c.clearRect(0,0,32,32); if(info.icon) c.putImageData(info.icon,0,0); } }
 function iconURL(inf){ if(!inf.icon) return ''; const c=document.createElement('canvas'); c.width=c.height=32; c.getContext('2d').putImageData(inf.icon,0,0); return c.toDataURL('image/png'); }
 async function libAdd(u8,name){
   const inf=romInfo(u8), id=romId(inf,u8); const old = await kget('libmeta:'+id);
@@ -40,7 +42,7 @@ function resumeSame(){
   try{ Module._system_restart(); Module._toggleMainLoop(1); }catch(e){}
   booted = running = true; paused = false; autoPaused = false;
   $('welcome').hidden = true; for (const id of ['pause','ff','reset','qsave','stop']) $(id).disabled = false;
-  playMs = 0; lastTick = performance.now(); setPauseUI(); npUI(); applyPad(); layout(); wake(); }
+  playMs = 0; lastTick = performance.now(); coverUI(); setPauseUI(); npUI(); applyPad(); layout(); wake(); }
 function softStop(){
   try{ Module._toggleMainLoop(0); }catch(e){}
   booted = running = false; paused = false; autoPaused = false; playMs = 0; setSpeed(1);

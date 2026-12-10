@@ -1,11 +1,9 @@
-/* Bouton de volume rond et curseur déroulant. */
-.volw{position:absolute;left:12px;bottom:12px;z-index:30;display:flex;align-items:center;height:52px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px rgba(0,0,0,.13)}
-.vb{width:50px;height:50px;border-radius:50%;border:0;background:none;color:var(--soft);display:grid;place-items:center;flex:none;transition:background .25s,color .25s}
-.vb:hover{color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+/* Bouton de volume : curseur vertical qui s'ouvre vers le haut (fenêtré et plein écran). */
+.volw{position:absolute;left:12px;bottom:12px;z-index:30;display:flex;flex-direction:column-reverse;align-items:center;width:52px;padding:0 0 1px;border-radius:26px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 6px 22px rgba(0,0,0,.13);transition:background .2s}
+.stage.fs .volw{left:24px;bottom:24px}
+.vb{width:50px;height:50px;border-radius:50%;border:0;background:none;color:var(--acc);display:grid;place-items:center;flex:none;transition:background .25s,color .25s}
+.vb:hover{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .vb svg{width:22px;height:22px}
-.volt{position:absolute;bottom:calc(100% + 8px);left:26px;translate:-50% 6px;opacity:0;pointer-events:none;padding:4px 10px;border-radius:999px;background:var(--surface);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--border));color:var(--acc);font:600 12px var(--disp);white-space:nowrap;font-variant-numeric:tabular-nums;transition:opacity .1s,translate .1s}
-.volt.show{opacity:1;translate:-50% 0}
-.volt.show{transition:opacity .15s,translate .2s cubic-bezier(.2,.7,.2,1)}
-.volw .volr{min-width:0;flex:none;width:0;opacity:0;margin:0;padding:0;transition:width .35s cubic-bezier(.4,0,.2,1),opacity .25s,margin .35s}
-.volw:hover .volr,.volw:has(:focus-visible) .volr{width:110px;opacity:1;margin:0 18px 0 2px}
+.volw .volr{writing-mode:vertical-lr;direction:rtl;accent-color:var(--acc);width:auto;height:0;opacity:0;margin:0;cursor:pointer;transition:height .32s cubic-bezier(.4,0,.2,1),opacity .25s,margin .32s}
+.volw:hover .volr,.volw:has(:focus-visible) .volr{height:var(--volh,112px);opacity:1;margin:12px 0 4px}
 .volw.muted .vb{color:var(--muted)}

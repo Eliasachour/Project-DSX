@@ -15,7 +15,7 @@ seg('segLayout','layout'); seg('segFilter','filter');
 function range(id,key,fmt){ const el=$(id), o=$(id+'O'); el.value=set[key]; const upd=()=>o.textContent=fmt(set[key]); upd();
   el.oninput = ()=>{ set[key]=+el.value; upd(); saveSet(); layout(); bg(); }; }
 range('glow','glow',v=>v+' %'); range('tint','tint',v=>v+' %'); $('optFrame').checked=!!set.frame; $('optFrame').onchange=e=>{ set.frame=e.target.checked; saveSet(); fx(); };
-range('size','size',v=>v+' %'); range('gap','gap',v=>v+' %'); range('blur','blur',v=>v); range('darken','darken',v=>v+' %');
+range('size','size',v=>v+' %'); range('gap','gap',v=>v+' %'); range('blur','blur',v=>v); range('darken','darken',v=>v+' %'); range('chSize','chSize',v=>v+' px'); range('chSpace','chSpace',v=>v+' px');
 $('addRom').onclick = () => $('rom').click();
 $('wallPick').onclick = ()=>$('wallFile').click();
 $('wallFile').onchange = async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
@@ -29,3 +29,5 @@ function drawKeys(){ const el=$('keys'); el.innerHTML='';
     b.textContent = rebinding===k?'Appuie…':({ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→'}[keys[k]]||keys[k].replace(/^Key/,''));
     b.onclick=()=>{ rebinding=rebinding===k?null:k; drawKeys(); }; el.append(s,b); } }
 $('keysReset').onclick=()=>{ keys={...DEF_KEYS}; saveSet(); drawKeys(); };
+function chLabels(){ const l=$('chSizeLbl'); if(!l) return; const t = set.layout==='side' ? 'Hauteur du chrono' : 'Largeur du chrono'; if(l.dataset.k!==t){ l.dataset.k=t; l.textContent=t; } }
+chLabels();

@@ -1,0 +1,56 @@
+/* Chronomètre : bulle en haut à droite qui se transforme en fenêtre, dans l'espace à droite des écrans. */
+.chrb{position:absolute;z-index:30;right:12px;top:12px;transition:opacity .2s,transform .2s}
+.chrb.gone{opacity:0;transform:scale(.4);pointer-events:none}
+.stage.fs .chrb{top:98px;right:13px}
+.chrb svg{width:22px;height:22px}
+.chrb .chrdot{position:absolute;right:11px;top:11px;width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--surface);display:none}
+.chrb.run .chrdot{display:block}
+
+/* colonne pleine hauteur ; left/right/width posés par chPlace() pour remplir l'espace à droite des écrans sans les décaler */
+.chrono{position:absolute;z-index:30;right:12px;top:12px;bottom:64px;width:min(300px,calc(100% - 24px));display:flex;flex-direction:column;padding:14px 16px 16px;border-radius:22px;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);transform-origin:top right;animation:chr-in .26s cubic-bezier(.2,.7,.2,1)}
+.chrono.closing{animation:chr-out .2s cubic-bezier(.4,0,1,1) forwards;pointer-events:none}
+@keyframes chr-in{from{opacity:0;transform:scale(.12);border-radius:50%}}
+@keyframes chr-out{to{opacity:0;transform:scale(.12);border-radius:50%}}
+.stage.fs .chrono{top:98px;right:13px;bottom:72px}
+
+.chrono header{position:relative;display:flex;align-items:center;justify-content:center;min-height:30px;flex:none}
+.chrono h2{margin:0;font:600 14px/30px var(--disp);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chrono header .x{position:absolute;right:-6px;top:-1px}
+
+.chrdisp{flex:none;display:flex;flex-direction:column;align-items:center;gap:5px;padding:26px 0 24px}
+.chrono.below{transform-origin:bottom center}
+/* Côte à côte : bandeau en dessous, plus lisible — chrono à gauche, tours à droite */
+.chrono.below{display:grid;grid-template-columns:minmax(200px,300px) 1fr;grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"head head" "disp laps" "btn laps" "seg laps";column-gap:24px;align-items:start}
+.chrono.below>header{grid-area:head}
+.chrono.below>.chrdisp{grid-area:disp;align-items:flex-start;padding:10px 0 16px}
+.chrono.below>.chrdisp .chrt{font-size:clamp(34px,5vh,50px)}
+.chrono.below>.chrbtn{grid-area:btn}
+.chrono.below>.seg{grid-area:seg}
+.chrono.below>.chrlaps{grid-area:laps;align-self:stretch;min-height:0}
+
+.chrt{font:500 clamp(34px,6vh,52px)/1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--text);transition:color .2s}
+.chrono.run .chrt{color:var(--acc)}
+.chrpb{margin:0;font:500 11.5px var(--mono);color:var(--muted);min-height:1.2em}
+
+.chrlaps{flex:1;min-height:0;display:flex;flex-direction:column;gap:3px}
+.chrh,.chrl li{display:grid;grid-template-columns:22px 1fr 1fr 58px;gap:6px;align-items:baseline;font:500 12px var(--mono);font-variant-numeric:tabular-nums}
+.chrh{flex:none;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font:600 9.5px var(--disp);padding:0 4px 3px}
+.chrl{flex:1;min-height:0;list-style:none;margin:0;padding:0;overflow:auto;scrollbar-width:none}
+.chrl::-webkit-scrollbar{display:none}
+.chrl li{padding:6px 4px;border-top:1px solid var(--border)}
+.chrl li.e{opacity:.35}
+.chrl .n{color:var(--muted)}
+.chrl .best{color:#2fbf71}.chrl .worst{color:#e5484d}
+.chrl .dl-p{color:#e5484d}.chrl .dl-m{color:#2fbf71}.chrl .dl-0{color:var(--muted)}
+.chrl li>span:last-child{text-align:right}
+
+.chrbtn{flex:none;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:10px}
+.chrbtn .btn{padding:8px 6px;font-size:12px}
+.chrono .seg{display:flex;gap:6px;margin-top:6px}
+.chrono .seg .btn{flex:1}
+
+@media (max-width:860px){
+  .chrb{width:34px;height:34px}.chrb svg{width:18px;height:18px}.chrb .chrdot{right:6px;top:6px}
+  .chrono{left:12px;right:12px;width:auto;top:auto;bottom:84px;max-height:min(68%,470px);transform-origin:bottom right}
+  .chrdisp{padding:16px 0 14px}
+}

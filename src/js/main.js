@@ -3,9 +3,12 @@
 /* ---------- Démarrage ---------- */
 applyPal(); applyVol(); applyPanel(); place(); themeUI(); drawKeys(); bg(); loadWall(); layout(); refreshSlots(); requestAnimationFrame(frame);
 addEventListener('unhandledrejection', e=>{ e.preventDefault(); });
+function revealApp(){ const bt=$('boot'); if(bt && !bt.classList.contains('gone')){ bt.classList.add('gone'); setTimeout(()=>{ bt.remove(); },500); } }
+setTimeout(revealApp, 6000);
 (async () => {
   try { await initCore(); $('bootnote').textContent = 'Core prêt.'; }
-  catch(e){ $('bootnote').textContent = 'Le core n\'a pas démarré : '+(e&&e.message||e); return; }
+  catch(e){ $('bootnote').textContent = 'Le core n\'a pas démarré : '+(e&&e.message||e); revealApp(); return; }
+  revealApp();
   const lid = await kget('lastId'), m = lid && await kget('libmeta:'+lid);
   if (m){
     let auto=false; try{ auto = sessionStorage.getItem('dsx.auto')==='1'; sessionStorage.removeItem('dsx.auto'); }catch(e){}
@@ -14,4 +17,4 @@ addEventListener('unhandledrejection', e=>{ e.preventDefault(); });
 })();
 window.dsx = {romInfo, get info(){return info}, get module(){return Module}, get booted(){return booted}, bootRom, slotSave, slotLoad};
 /* Après un changement de langue : redessine ce qui dépend de la langue (dates, libellés générés). */
-langHooks.push(applyVol, npUI, setPauseUI, themeUI, place, drawKeys, refreshSlots, refreshLib, ()=>setSpeed(speed), ()=>{ if(!$('help').hidden) showHelp(true); });
+langHooks.push(chLabels, drawGp, ()=>chRender(true), applyVol, npUI, setPauseUI, themeUI, place, drawKeys, refreshSlots, refreshLib, ()=>setSpeed(speed), ()=>{ if(!$('help').hidden) showHelp(true); });

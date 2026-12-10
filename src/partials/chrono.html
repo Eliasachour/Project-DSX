@@ -1,0 +1,15 @@
+      <button class="bubble chrb" id="chrb" title="Chronomètre" aria-label="Chronomètre"><svg class="i"><use href="#i-timer"/></svg><i class="chrdot"></i></button>
+      <section class="chrono" id="chrono" hidden aria-label="Chronomètre">
+        <header><h2>Chronomètre</h2><button class="x" id="chrx" aria-label="Fermer"><svg class="i"><use href="#i-x"/></svg></button></header>
+        <div class="chrdisp"><time class="chrt" id="chrt">00:00.000</time><p class="chrpb" id="chrpb"></p></div>
+        <div class="chrlaps">
+          <div class="chrh"><span>#</span><span>Tour</span><span>Total</span><span>Écart</span></div>
+          <ol class="chrl" id="chrl"></ol>
+        </div>
+        <div class="chrbtn">
+          <button class="btn sm" id="chrlap" disabled>Tour</button>
+          <button class="btn sm pri" id="chrgo"><span id="chrgol">Démarrer</span></button>
+          <button class="btn sm" id="chrrst" disabled>Reset</button>
+        </div>
+        <div class="seg"><button class="btn sm" id="chrcopy" disabled>Copier</button><button class="btn sm" id="chrcsv" disabled>Exporter</button></div>
+      </section>

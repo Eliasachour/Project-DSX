@@ -1,5 +1,7 @@
 <title>DSX</title>
+<meta name="claude:search" content="A Nintendo DS emulator that runs in the browser. Load your own .nds file, play with keyboard, gamepad or touch, save and import states, time runs with a speedrun stopwatch, take screenshots. Themeable glass interface with light and dark mode, English and French. Similar to DeSmuME or melonDS in a web page.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<style>#boot{position:fixed;inset:0;z-index:999;display:grid;place-items:center;background:#f5f5f8}@media(prefers-color-scheme:dark){#boot{background:#101014}}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/base.css">
@@ -13,11 +15,13 @@
 <link rel="stylesheet" href="css/panels.css">
 <link rel="stylesheet" href="css/overlays.css">
 <link rel="stylesheet" href="css/help.css">
+<link rel="stylesheet" href="css/chrono.css">
 <link rel="stylesheet" href="css/pad.css">
 <link rel="stylesheet" href="css/responsive.css">
 
 <!-- @include partials/icons.html -->
 
+<div id="boot"><svg class="bootlogo" viewBox="0 0 650 246" aria-label="DSX"><use href="#dsx-logo"/></svg></div>
 <div class="shell" id="shell">
     <!-- @include partials/header.html -->
     <input id="rom" type="file" accept=".nds,.NDS" hidden>
@@ -33,6 +37,7 @@
       <!-- @include partials/overlays.html -->
       <!-- @include partials/help.html -->
       <!-- @include partials/controls.html -->
+      <!-- @include partials/chrono.html -->
     </div>
 </div>
 <div id="ejs"><canvas id="gl" width="512" height="768"></canvas></div>
@@ -59,4 +64,7 @@
 <script src="js/about.js"></script>
 <script src="js/states.js"></script>
 <script src="js/perf.js"></script>
+<script src="js/stopwatch.js"></script>
+<script src="js/gamepad.js"></script>
+<script src="js/capture.js"></script>
 <script src="js/main.js"></script>

@@ -2,7 +2,7 @@
 .panel{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:none}
 /* panneau */
 /* panneau : toujours en surimpression */
-.panel{position:absolute;z-index:29;left:max(76px,calc(env(safe-area-inset-left,0px) + 64px));top:12px;width:min(344px,calc(100% - 100px));height:min(540px,calc(100% - 24px));overflow:auto;scrollbar-width:none;border-radius:24px}
+.panel{position:absolute;z-index:40;left:max(76px,calc(env(safe-area-inset-left,0px) + 64px));top:12px;width:min(344px,calc(100% - 100px));height:min(540px,calc(100% - 24px));overflow:auto;scrollbar-width:none;border-radius:24px}
 .panel::-webkit-scrollbar,.lib::-webkit-scrollbar{display:none}
 .panel[data-t=settings]{left:auto;right:max(12px,env(safe-area-inset-right,0px));transform-origin:100% 0;animation:pin-b .24s cubic-bezier(.2,.7,.2,1)}
 .panel[data-t=lib]{transform-origin:0 0;animation:pin-a .24s cubic-bezier(.2,.7,.2,1)}
@@ -10,7 +10,7 @@
 @keyframes pin-b{from{opacity:0;translate:0 -16px}}
 @keyframes pout{to{opacity:0;translate:0 -16px}}
 .panel.out{animation:pout .2s cubic-bezier(.4,0,1,1) forwards!important;pointer-events:none}
-.stage.fs .panel[data-t=settings]{left:auto;right:12px}
+.stage.fs .panel[data-t=settings]{left:auto;right:24px}
 .stage.fs .panel{left:88px;top:98px;height:min(540px,calc(100% - 110px))}
 .panel>*{position:relative}
 .phead{position:relative;display:flex;align-items:center;justify-content:center;padding:18px 54px 12px}
@@ -31,14 +31,12 @@
 .sec{display:flex;flex-direction:column;gap:9px}
 .sec h3{margin:0;font:600 11px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
 .cover{display:flex;gap:14px;align-items:center;padding:8px 20px 8px 8px;border-radius:999px;background:var(--surface);border:1.5px solid var(--border)}
-.cover.live{border-color:color-mix(in srgb,var(--a2) 55%,var(--border))}
 .cover .cvt{flex:1;min-width:0}
 .cover .gs{font:600 10.5px var(--disp);letter-spacing:.1em;text-transform:uppercase}
 .cover.live .gs{color:var(--acc)}
 .cover b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cover time{font:500 15px var(--mono);color:var(--soft);font-variant-numeric:tabular-nums}
 .cover:not(.live) time{display:none}
-.panel[data-t=lib]{border:1.5px solid color-mix(in srgb,var(--a2) 40%,var(--glass-b))}
 .cover canvas{width:46px;height:46px;image-rendering:pixelated;display:block;border-radius:50%}
 .cover b{font:600 15px var(--disp);display:block;overflow-wrap:anywhere}
 .cover small{color:var(--muted);display:block}

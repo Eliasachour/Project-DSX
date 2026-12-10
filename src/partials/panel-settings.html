@@ -28,7 +28,9 @@
           </div>
           <div class="sub" data-sub="keys" hidden><div class="group"><div class="keys" id="keys"></div>
             <div class="seg"><button class="btn sm" id="keysReset">Valeurs par défaut</button></div>
-            <p class="hint">Clique une touche puis appuie sur la nouvelle. L'écran du bas se joue au doigt ou à la souris.</p></div></div>
+            <p class="hint">Clique une touche puis appuie sur la nouvelle. L'écran du bas se joue au doigt ou à la souris.</p></div><div class="group"><h3>Manette</h3><p class="hint" id="gpStat"></p><div class="keys" id="gpKeys"></div>
+            <div class="seg"><button class="btn sm" id="gpReset">Valeurs par défaut</button></div>
+            <p class="hint">Branche une manette et appuie sur un bouton. Clique une commande, puis appuie sur le bouton voulu. Le stick gauche sert de croix.</p></div></div>
           <div class="sub" data-sub="adv" hidden><div class="group"><h3>Son</h3>
               <div class="field"><label for="volS">Volume <output id="volO"></output></label><input id="volS" type="range" min="0" max="100"></div>
               <label class="opt"><span>Muet<small>Raccourci : M</small></span><input type="checkbox" class="sw" id="optMute"></label></div><div class="group">
@@ -36,6 +38,10 @@
             <label class="opt"><span>Masquer la barre en jouant<small>Elle revient au moindre mouvement de souris.</small></span><input type="checkbox" class="sw" id="optHide"></label>
             <label class="opt"><span>Touches tactiles<small>Croix, A B X Y, L R, Start, Select.</small></span><input type="checkbox" class="sw" id="optPad"></label>
           </div>
+          <div class="group"><h3>Chronomètre</h3>
+            <label class="opt"><span>Chrono en pause avec le jeu<small>Le chronomètre s'arrête quand le jeu est en pause.</small></span><input type="checkbox" class="sw" id="chrfol"></label>
+            <div class="field"><label for="chSize"><span id="chSizeLbl">Largeur du chrono</span> <output id="chSizeO"></output></label><input id="chSize" type="range" min="220" max="460"></div>
+            <div class="field"><label for="chSpace">Espace autour du chrono <output id="chSpaceO"></output></label><input id="chSpace" type="range" min="0" max="100"></div></div>
           <div class="group"><h3>Images par seconde</h3><canvas id="spark" width="600" height="120"></canvas></div>
             <div class="group"><h3>Détails</h3><dl class="kv" id="kv"></dl></div>
             <p class="note">Core DeSmuME (EmulatorJS 4.2.3, GPL-2.0) en WebAssembly. Rendu natif 256×192, sans upscale interne.</p>

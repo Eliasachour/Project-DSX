@@ -54,3 +54,22 @@ async function slotDelete(i){
   if(!await askConfirm({title:`Supprimer le slot ${i+1} ?`, text:'Cet état sera effacé de ce navigateur. Impossible de revenir en arrière.'})) return;
   await kdel(`save:${romKey}:${i}`); toast(`Slot ${i+1} supprimé.`); refreshSlots();
 }
+
+/* Import : relit un fichier .dsxstate.json exporté pour le même jeu, dans le premier slot libre (ou le dernier utilisé après confirmation). */
+const fromB64 = b => { const s=atob(b), u=new Uint8Array(s.length); for(let i=0;i<s.length;i++) u[i]=s.charCodeAt(i); return u; };
+async function slotImport(file){
+  if(!booted){ toast('Lance d\'abord le jeu correspondant.'); return; }
+  try {
+    let doc; try{ doc=JSON.parse(await file.text()); }catch(_){ throw new Error('Fichier d\'état invalide.'); }
+    if(!doc||doc.format!=='dsx-state'||typeof doc.data!=='string') throw new Error('Fichier d\'état invalide.');
+    if(doc.game&&doc.game.id&&doc.game.id!==romKey) throw new Error(`Cet état est celui de « ${doc.game.title||'un autre jeu'} » : lance ce jeu d'abord.`);
+    const data=fromB64(doc.data); let raw; try{ raw=await gunz(data); }catch(_){ throw new Error('Fichier d\'état invalide.'); }
+    if(doc.size&&raw.length!==doc.size) throw new Error('Fichier d\'état invalide.');
+    let slot=-1; for(let i=0;i<NSLOT;i++) if(!await kget(`save:${romKey}:${i}`)){ slot=i; break; }
+    if(slot<0){ slot=set.lastSlot; if(!await askConfirm({title:`Écraser le slot ${slot+1} ?`, text:'Tous les slots sont pleins : l\'état importé remplacera celui-ci.', ok:'Écraser'})) return; }
+    await kset(`save:${romKey}:${slot}`, {at:doc.at||Date.now(), size:raw.length, data, thumb:doc.thumb||''});
+    set.lastSlot=slot; saveSet(); toast(`État importé dans le slot ${slot+1}.`, doc.thumb||undefined); refreshSlots();
+  } catch(e){ toast(e.message||'Import impossible.'); }
+}
+$('stateImp').onclick = () => $('stateFile').click();
+$('stateFile').onchange = e => { const f=e.target.files[0]; e.target.value=''; if(f) slotImport(f); };

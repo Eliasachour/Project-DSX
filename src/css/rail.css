@@ -34,3 +34,6 @@ input[type=range]{accent-color:var(--acc)}
 .nb.on,.tbtn[aria-pressed=true]{color:var(--acc);background:color-mix(in srgb,var(--acc) 16%,var(--surface))}
 .sep{width:20px;height:1px;margin:4px 0;background:var(--border);flex:none}
 .nb.padt{display:none}
+/* Icônes et libellés colorés au repos (accent) ; le bouton + garde son dégradé */
+.nb{color:var(--acc)}
+.bubble{color:var(--acc)}

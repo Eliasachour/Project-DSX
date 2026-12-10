@@ -1,6 +1,6 @@
 /* Scène : écrans DS, fond, filtres. */
-.stage{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(90% 85% at 0% 0%,color-mix(in srgb,var(--a1) var(--tintp,0%),transparent),transparent 66%),radial-gradient(90% 85% at 100% 100%,color-mix(in srgb,var(--a3) var(--tintp,0%),transparent),transparent 66%),var(--stage);border:1px solid var(--border);flex:1;min-height:0;display:grid;place-items:center;padding:18px 92px 18px;isolation:isolate}
-.stage.fs{padding-top:84px}
+.stage{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(90% 85% at 0% 0%,color-mix(in srgb,var(--a1) var(--tintp,0%),transparent),transparent 66%),radial-gradient(90% 85% at 100% 100%,color-mix(in srgb,var(--a3) var(--tintp,0%),transparent),transparent 66%),var(--stage);border:1px solid var(--border);flex:1;min-height:0;display:grid;place-items:center;padding:18px 92px 18px;isolation:isolate;transition:padding-right .34s cubic-bezier(.22,.61,.36,1),padding-bottom .34s cubic-bezier(.22,.61,.36,1)}
+.stage.fs{padding-top:104px}
 .stage.fs .navwrap{top:98px;left:24px}
 .stage.padon{padding-bottom:calc(18px + var(--padh))}
 .stage:fullscreen{border-radius:0;border:0}
