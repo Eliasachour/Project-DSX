@@ -1,5 +1,5 @@
 /* Coque de la page et en-tête. */
 .shell{max-width:1360px;height:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px;padding-block:10px}
-.top{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 15px 0 4px;flex:none}
-.top.float{position:absolute;z-index:31;top:max(14px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));padding:0}
-.top.float .np,.top.float .tbtn{background:var(--glass);border-color:var(--glass-b);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:none}
+header.top{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 15px 0 4px;flex:none}
+header.top.float{position:absolute;z-index:31;top:max(14px,env(safe-area-inset-top,0px));left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px));padding:0}
+header.top.float .np,header.top.float .tbtn{background:var(--glass);border-color:var(--glass-b);backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);box-shadow:none}
