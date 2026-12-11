@@ -1,6 +1,6 @@
         <div class="pane" data-p="settings" hidden>
-          <div class="subtabs" role="tablist" data-for="settings">
-            <button role="tab" data-s="screens">Écrans</button><button role="tab" data-s="style">Style</button><button role="tab" data-s="wall">Fond</button><button role="tab" data-s="keys">Touches</button><button role="tab" data-s="adv">Avancé</button></div>
+          <div class="subtabs icn" role="tablist" data-for="settings">
+            <button role="tab" data-s="screens" title="Écrans"><svg class="i"><use href="#i-screens"/></svg><span class="t">Écrans</span></button><button role="tab" data-s="style" title="Style"><svg class="i"><use href="#i-nav-render"/></svg><span class="t">Style</span></button><button role="tab" data-s="wall" title="Fond"><svg class="i"><use href="#i-wall"/></svg><span class="t">Fond</span></button><button role="tab" data-s="keys" title="Touches"><svg class="i"><use href="#i-keys"/></svg><span class="t">Touches</span></button><button role="tab" data-s="adv" title="Avancé"><svg class="i"><use href="#i-sliders"/></svg><span class="t">Avancé</span></button></div>
           <div class="sub" data-sub="screens">
             <div class="group"><h3>Disposition</h3><div class="seg" id="segLayout">
               <button class="btn" data-v="vertical">Vertical</button><button class="btn" data-v="side">Côte à côte</button><button class="btn" data-v="bigtop">Grand haut</button></div></div>
@@ -12,7 +12,7 @@
           </div>
           <div class="sub" data-sub="style" hidden>
             <div class="group"><h3>Palette</h3><div class="pals" id="pals"></div>
-              <div class="cust" id="cust"><input type="color" id="c1" aria-label="Couleur de début"><input type="color" id="c2" aria-label="Couleur du milieu"><input type="color" id="c3" aria-label="Couleur de fin"><span>Tes trois couleurs</span></div></div>
+              <div class="cust" id="cust"><input type="color" id="c1" aria-label="Couleur de début"><input type="color" id="c2" aria-label="Couleur du milieu"><input type="color" id="c3" aria-label="Couleur de fin"><input type="text" id="cname" placeholder="Nom (optionnel)" maxlength="18" aria-label="Nom de la palette personnalisée"></div></div>
             <div class="group"><h3>Ambiance</h3>
               <div class="field"><label for="glow">Halo autour des écrans <output id="glowO"></output></label><input id="glow" type="range" min="0" max="100"></div>
               <div class="field"><label for="tint">Teinte du fond <output id="tintO"></output></label><input id="tint" type="range" min="0" max="100"></div>
@@ -31,9 +31,13 @@
             <p class="hint">Clique une touche puis appuie sur la nouvelle. L'écran du bas se joue au doigt ou à la souris.</p></div><div class="group"><h3>Manette</h3><p class="hint" id="gpStat"></p><div class="keys" id="gpKeys"></div>
             <div class="seg"><button class="btn sm" id="gpReset">Valeurs par défaut</button></div>
             <p class="hint">Branche une manette et appuie sur un bouton. Clique une commande, puis appuie sur le bouton voulu. Le stick gauche sert de croix.</p></div></div>
-          <div class="sub" data-sub="adv" hidden><div class="group"><h3>Son</h3>
-              <div class="field"><label for="volS">Volume <output id="volO"></output></label><input id="volS" type="range" min="0" max="100"></div>
-              <label class="opt"><span>Muet<small>Raccourci : M</small></span><input type="checkbox" class="sw" id="optMute"></label></div><div class="group">
+          <div class="sub" data-sub="adv" hidden>
+          <div class="group"><h3>Performances</h3>
+            <label class="opt"><span>Activer le mode performance<small>Supprime les flous pour soulager les machines modestes.</small></span><input type="checkbox" class="sw" id="optPerf"></label>
+            <label class="opt"><span>Afficher les FPS<small>Compteur à côté du bouton paramètres.</small></span><input type="checkbox" class="sw" id="optFps"></label>
+            <h4 class="subh">Images par seconde</h4><canvas id="spark" width="600" height="120"></canvas>
+            <dl class="kv" id="kv" style="margin-top:10px"></dl></div>
+          <div class="group"><h3>Confort</h3>
             <label class="opt"><span>Pause auto à l'ouverture du panneau<small>Le jeu reprend à la fermeture.</small></span><input type="checkbox" class="sw" id="optPause"></label>
             <label class="opt"><span>Masquer la barre en jouant<small>Elle revient au moindre mouvement de souris.</small></span><input type="checkbox" class="sw" id="optHide"></label>
             <label class="opt"><span>Touches tactiles<small>Croix, A B X Y, L R, Start, Select.</small></span><input type="checkbox" class="sw" id="optPad"></label>
@@ -42,8 +46,6 @@
             <label class="opt"><span>Chrono en pause avec le jeu<small>Le chronomètre s'arrête quand le jeu est en pause.</small></span><input type="checkbox" class="sw" id="chrfol"></label>
             <div class="field"><label for="chSize"><span id="chSizeLbl">Largeur du chrono</span> <output id="chSizeO"></output></label><input id="chSize" type="range" min="220" max="460"></div>
             <div class="field"><label for="chSpace">Espace autour du chrono <output id="chSpaceO"></output></label><input id="chSpace" type="range" min="0" max="100"></div></div>
-          <div class="group"><h3>Images par seconde</h3><canvas id="spark" width="600" height="120"></canvas></div>
-            <div class="group"><h3>Détails</h3><dl class="kv" id="kv"></dl></div>
             <p class="note">Core DeSmuME (EmulatorJS 4.2.3, GPL-2.0) en WebAssembly. Rendu natif 256×192, sans upscale interne.</p>
             <div class="seg"><button class="btn sm" id="aboutBtn">Licence et crédits</button></div>
           </div>

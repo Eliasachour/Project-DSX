@@ -3,9 +3,10 @@
 /* ---------- Perfs ---------- */
 const hist=[]; let lastF=0, lastT=performance.now();
 setInterval(()=>{
-  if(!booted){ return; }
+  if(!booted){ if(set.fps) $('fpsVal').textContent='—'; return; }
   const f=Module._get_current_frame_count(), t=performance.now(); const fps = paused?0:(f-lastF)*1000/(t-lastT); lastF=f; lastT=t;
   hist.push(fps); if(hist.length>120) hist.shift();
+  if(set.fps){ const v=$('fpsVal'); if(v) v.textContent = paused?'—':Math.round(fps); }
   if(panelEl.hidden || set.panel!=='settings' || set.sub.settings!=='adv') return;
   const rows=[['Images / s',fps.toFixed(1)],['Images émises',f],['Image native',glc.width+'×'+glc.height>>0 ? (glc.width>>1<256?'256':'')+'' : ''],['Taille ROM',(romBytes.length/1048576).toFixed(1)+' Mo'],['Affichage',set.layout+' · '+set.filter]];
   rows[2]=['Sortie du core',glc.width+'×'+glc.height];

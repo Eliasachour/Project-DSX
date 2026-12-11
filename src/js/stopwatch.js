@@ -10,9 +10,9 @@ const pbSet = (v) => { try{ const a=pbAll(); a[romKey||'none']=v; localStorage.s
 function chTick(){ if(!CH.run) return CH.acc; const n=performance.now(), d=n-CH.last; CH.last=n; if(!(set.chFollow && (!booted||paused))) CH.acc+=d; return CH.acc; }
 function chOpen(v){
   const w=$('chrono'), b=$('chrb'), rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  if(v){ b.classList.add('gone'); w.classList.remove('closing'); w.hidden=false; layout(); requestAnimationFrame(()=>{ chPlace(); chList(); }); }
+  if(v){ b.classList.add('gone'); $('chrmini').hidden=true; w.classList.remove('closing'); w.hidden=false; layout(); requestAnimationFrame(()=>{ chPlace(); chList(); }); }
   else if(!w.hidden){
-    const fin=()=>{ w.hidden=true; w.classList.remove('closing'); b.classList.remove('gone'); layout(); };
+    const fin=()=>{ w.hidden=true; w.classList.remove('closing'); layout(); chMiniUpdate(); };
     if(rm) fin(); else { w.classList.add('closing'); const h=e=>{ if(e.target!==w) return; w.removeEventListener('animationend',h); fin(); }; w.addEventListener('animationend',h); } }
   set.chr=v; saveSet(); chRender(); }
 /* Place la fenêtre : colonne à droite (vertical) alignée en haut avec l'écran, ou bandeau en dessous (côte à côte). L'émulateur est décalé par la réserve posée dans layout(). */
@@ -63,8 +63,28 @@ function chRender(full){ const ch=$('chrono'), has=CH.acc>0||CH.laps.length;
     $('chrlap').disabled=!CH.run; $('chrrst').disabled=!has; $('chrcopy').disabled=$('chrcsv').disabled=!CH.laps.length;
     $('chrrst').textContent = CH.armed?'Sûr ?':'Reset'; $('chrrst').classList.toggle('arm',!!CH.armed);
     const pb=pbGet(); $('chrpb').textContent = pb? 'PB '+chFmt(pb.total) : ''; $('chrfol').checked=!!set.chFollow; }
-  if(full===true) chList(); }
-function chLoop(){ requestAnimationFrame(chLoop); if(CH.run) { $('chrt').textContent=chFmt(chTick()); } }
+  chMiniUpdate(); if(full===true) chList(); }
+/* Mini-chrono : visible quand le chrono a tourné (en cours OU en pause avec un temps non nul) et que la fenêtre est fermée. */
+const chFmtMini = ms => { ms=Math.max(0,Math.round(ms)); const h=Math.floor(ms/3600000), m=Math.floor(ms/60000)%60, s=Math.floor(ms/1000)%60, cs=Math.floor((ms%1000)/10); return (h?h+':'+chPad(m):m)+':'+chPad(s)+'.'+chPad(cs); };
+function chMiniUpdate(){ const m=$('chrmini'), b=$('chrb'), open=!$('chrono').hidden;
+  const hasTime = CH.acc>0 || CH.laps.length>0, show = (CH.run || hasTime) && !open;
+  const wasHidden = m.hidden; m.hidden = !show; b.classList.toggle('gone', open || show); m.classList.toggle('run', CH.run);
+  if(show){
+    if(wasHidden){ m.style.animation='none'; void m.offsetWidth; m.style.animation=''; } // relance l'animation d'élargissement
+    chMiniPlace();
+    const last = CH.laps.length ? CH.laps[CH.laps.length-1] : null;
+    const ml=$('chrml');
+    if(last!==null){ ml.hidden=false; const prev=CH.laps.length>=2?CH.laps[CH.laps.length-2]:0; $('chrmlnum').textContent=CH.laps.length; $('chrmln').textContent=chFmtMini(last-prev); }
+    else ml.hidden=true;
+    $('chrmt').textContent=chFmtMini(CH.run?chTick():CH.acc); } }
+function chMiniPlace(){ const m=$('chrmini'); if(!m||m.hidden) return;
+  if(matchMedia('(max-width:860px)').matches){ m.style.width=''; m.style.right=''; return; }
+  const sb=$('settb')?.getBoundingClientRect(), hb=$('helpb')?.getBoundingClientRect(), st=stageEl.getBoundingClientRect();
+  if(!sb||!hb||!st.width) return;
+  m.style.width = Math.round(hb.right - sb.left) + 'px';
+  m.style.right = Math.max(0, Math.round(st.right - hb.right)) + 'px'; }
+function chLoop(){ requestAnimationFrame(chLoop); if(!CH.run) return; const t=chTick(); $('chrt').textContent=chFmt(t); if(!$('chrmini').hidden) $('chrmt').textContent=chFmtMini(t); }
+$('chrmini').onclick = () => chOpen(true);
 requestAnimationFrame(chLoop);
 const chText = () => chRows().map(r=>`${r.n}\t${chFmt(r.seg)}\t${chFmt(r.cum)}${r.d===null?'':'\t'+chDelta(r.d)}`).join('\n');
 $('chrb').onclick = () => chOpen($('chrono').hidden);
@@ -76,4 +96,4 @@ $('chrcsv').onclick = async e => { e.currentTarget.blur(); const pb=chRows(); co
   const d=new Date(), st=`${d.getFullYear()}${chPad(d.getMonth()+1)}${chPad(d.getDate())}-${chPad(d.getHours())}${chPad(d.getMinutes())}${chPad(d.getSeconds())}`;
   if(await saveFile(`${slug(booted&&info?info.title:'run')}-run-${st}.csv`, new Blob([csv],{type:'text/csv'}))) toast('Tours exportés.'); };
 if(set.chr) chOpen(true); else chRender(true);
-addEventListener('resize',()=>{ if(!$('chrono').hidden){ chPlace(); chList(); } });
+addEventListener('resize',()=>{ if(!$('chrono').hidden){ chPlace(); chList(); } chMiniPlace(); });

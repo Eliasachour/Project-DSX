@@ -25,6 +25,7 @@ const EN = {
   'Valeurs par défaut':'Reset to defaults',"Clique une touche puis appuie sur la nouvelle. L'écran du bas se joue au doigt ou à la souris.":'Click a key, then press the new one. The bottom screen is played with a finger or the mouse.',
   'Haut':'Up','Bas':'Down','Gauche':'Left','Droite':'Right','Appuie…':'Press…',
   'Son':'Sound',"Pause auto à l'ouverture du panneau":'Auto-pause when the panel opens','Le jeu reprend à la fermeture.':'The game resumes when it closes.',
+  'Performances':'Performance','Activer le mode performance':'Enable performance mode','Supprime les flous pour soulager les machines modestes.':'Removes blur effects to ease the load on modest machines.','Afficher les FPS':'Show FPS','Compteur à côté du bouton paramètres.':'Counter next to the settings button.','Confort':'Comfort',
   'Masquer la barre en jouant':'Hide the bar while playing','Elle revient au moindre mouvement de souris.':'It comes back at the slightest mouse movement.',
   'Touches tactiles':'Touch controls','Croix, A B X Y, L R, Start, Select.':'D-pad, A B X Y, L R, Start, Select.',
   'Images par seconde':'Frames per second','Détails':'Details','Images / s':'Frames / s','Images émises':'Frames emitted','Sortie du core':'Core output','Taille ROM':'ROM size','Affichage':'Display',

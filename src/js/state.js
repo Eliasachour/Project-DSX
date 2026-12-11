@@ -4,7 +4,7 @@ const $ = (id) => document.getElementById(id);
 const PAD = {b:0,y:1,select:2,start:3,up:4,down:5,left:6,right:7,a:8,x:9,l:10,r:11};
 const LABEL = {up:'Haut',down:'Bas',left:'Gauche',right:'Droite',a:'A',b:'B',x:'X',y:'Y',l:'L',r:'R',start:'Start',select:'Select'};
 const DEF_KEYS = {up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',a:'KeyX',b:'KeyC',x:'KeyS',y:'KeyD',l:'KeyA',r:'KeyZ',start:'Enter',select:'Backspace'};
-const DEF_SET = {pal:'aurore',custom:['#FF9A3D','#F03E78','#7A5CFA'],layout:'vertical',filter:'sharp',size:100,gap:14,blur:0,darken:35,vol:100,mute:false,glow:60,tint:60,frame:true,panel:'',lastSlot:0,autoPause:true,autoHide:true,pad:null,bar:'rail',min:false,sub:{lib:'states',settings:'screens'},theme:'system',chSpace:20,chSize:320};
+const DEF_SET = {pal:'aurore',custom:['#FF9A3D','#F03E78','#7A5CFA'],customName:'',layout:'vertical',filter:'sharp',size:100,gap:14,blur:0,darken:35,vol:100,mute:false,glow:60,tint:60,frame:true,panel:'',lastSlot:0,autoPause:true,autoHide:true,pad:null,bar:'rail',min:false,sub:{lib:'states',settings:'screens'},theme:'system',chSpace:20,chSize:320,perf:false,fps:false};
 let set = {...DEF_SET}, keys = {...DEF_KEYS};
 try { const raw = localStorage.getItem('dsx.set'); if(!raw && matchMedia('(max-width:860px)').matches) set.panel=''; Object.assign(set, JSON.parse(raw||'{}')); Object.assign(keys, JSON.parse(localStorage.getItem('dsx.keys')||'{}')); } catch(e){}
 if(set.pad===null){ try{ set.pad = matchMedia('(pointer:coarse)').matches; }catch(e){ set.pad=false; } }

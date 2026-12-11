@@ -35,7 +35,8 @@ addEventListener('resize', ()=>{ document.querySelectorAll('.subtabs').forEach(s
 function applySubs(){
   document.querySelectorAll('.subtabs').forEach(st=>{ const k=st.dataset.for, cur=set.sub[k];
     st.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.s===cur)));
-    st.parentElement.querySelectorAll('.sub').forEach(x=>x.hidden = x.dataset.sub!==cur); }); placeInds(); }
+    st.parentElement.querySelectorAll('.sub').forEach(x=>x.hidden = x.dataset.sub!==cur); });
+  placeInds(); }
 panelEl.addEventListener('click', e=>{ const b=e.target.closest('.subtabs button'); if(!b) return; const k=b.parentElement.dataset.for; if(set.sub[k]===b.dataset.s) return;
   const bs=[...b.parentElement.children], from=bs.findIndex(x=>x.getAttribute('aria-selected')==='true'), to=bs.indexOf(b);
   panelEl.style.setProperty('--sd', (to>from?16:-16)+'px'); panelEl.classList.remove('tabanim'); void panelEl.offsetWidth; panelEl.classList.add('tabanim');

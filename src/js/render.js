@@ -11,13 +11,20 @@ function frame(){
 }
 function layout(){
   const st=$('stage');
-  // réserve de l'espace du chronomètre : à droite (vertical) ou en dessous (côte à côte), pour décaler l'émulateur
+  // réserve d'espace pour le chrono : à droite (vertical/bigtop) ou en dessous (côte à côte).
+  // Les écrans sont recentrés HORIZONTALEMENT dans la zone restante mais ne bougent PAS verticalement
+  // (ancrage en haut appliqué par la classe chron-* : voir stage.css).
   const chOpen = !$('chrono').hidden && !matchMedia('(max-width:860px)').matches;
   const csp = Math.max(0, Math.min(120, +set.chSpace||0));
   const cw=Math.max(220,Math.min(460,+set.chSize||320));
   const prT=(chOpen && set.layout!=='side')?(cw+12+csp)+'px':'', pbT=(chOpen && set.layout==='side')?(cw+12+csp)+'px':'';
   if(st.style.paddingRight!==prT) st.style.paddingRight=prT;
   if(st.style.paddingBottom!==pbT) st.style.paddingBottom=pbT;
+  st.classList.toggle('chron-v', chOpen && set.layout!=='side');
+  st.classList.toggle('chron-h', chOpen && set.layout==='side');
+  st.classList.toggle('lay-vertical', set.layout==='vertical');
+  st.classList.toggle('lay-bigtop', set.layout==='bigtop');
+  st.classList.toggle('lay-side', set.layout==='side');
   const pc=getComputedStyle(st); const aw=st.clientWidth-parseFloat(pc.paddingLeft)-parseFloat(pc.paddingRight)-18, ah=st.clientHeight-parseFloat(pc.paddingTop)-parseFloat(pc.paddingBottom)-18;
   const gap=+set.gap, L=set.layout; const bw = L==='bigtop'?0.6:1;
   const W = L==='side'? 2+gap/100 : 1, Hh = (L==='side'? 0.75 : 0.75*(1+bw)+gap/100);
@@ -32,6 +39,7 @@ function layout(){
   if(typeof chLabels==='function') chLabels();
   if(typeof sizeVol==='function') sizeVol();
   if(typeof chPlace==='function' && !$('chrono').hidden) chPlace();
+  if(typeof chMiniPlace==='function') chMiniPlace();
 }
 new ResizeObserver(layout).observe($('stage')); addEventListener('resize', layout);
 new ResizeObserver(()=>{ if(typeof chPlace==='function' && !$('chrono').hidden) chPlace(); }).observe($('screens'));

@@ -1,5 +1,19 @@
 /* Chronomètre : bulle en haut à droite qui se transforme en fenêtre, dans l'espace à droite des écrans. */
 .chrb{position:absolute;z-index:30;right:12px;top:12px;transition:opacity .2s,transform .2s}
+/* Chronomètre minimisé : pillule en haut à droite du stage, calquée horizontalement sur les boutons du header.
+   Deux lignes : chrono + "lap N : valeur". Transition visuelle depuis le bouton via animation d'élargissement. */
+.chrmini{position:absolute;z-index:30;top:12px;height:46px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 14px;border-radius:999px;background:color-mix(in srgb,var(--surface) 82%,transparent);border:1px solid var(--border);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--text);box-shadow:0 6px 22px rgba(0,0,0,.13);transition:background .2s,color .2s,border-color .2s;cursor:pointer;font-variant-numeric:tabular-nums;overflow:hidden;white-space:nowrap;transform-origin:right center;animation:chrmini-expand .7s cubic-bezier(.22,.61,.36,1)}
+.chrmini:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--border))}
+.chrmini .chrmt{font:700 15px var(--mono);color:var(--text);letter-spacing:-.02em;line-height:1;flex:none;transition:color .2s}
+.chrmini.run .chrmt{color:var(--acc)}
+.chrmini .chrml{display:inline-flex;align-items:baseline;gap:4px;line-height:1;flex:none;min-width:0;max-width:100%}
+.chrmini .chrml .chrmlh{font:600 8px var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chrmini .chrml b{font:600 9px var(--mono);color:var(--soft);letter-spacing:-.01em;font-weight:600}
+.stage.fs .chrmini{top:98px}
+body.perf .chrmini{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--surface)}
+@keyframes chrmini-expand{0%{max-width:46px;padding-left:0;padding-right:0;opacity:.35;border-radius:50%}30%{opacity:1}100%{max-width:600px;padding-left:14px;padding-right:14px;opacity:1;border-radius:999px}}
+@media (prefers-reduced-motion:reduce){.chrmini{animation:none}}
+@media (max-width:860px){.chrmini{top:auto;bottom:84px;left:12px;right:12px;width:auto!important;justify-content:center}}
 .chrb.gone{opacity:0;transform:scale(.4);pointer-events:none}
 .stage.fs .chrb{top:98px;right:13px}
 .chrb svg{width:22px;height:22px}

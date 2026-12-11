@@ -1,0 +1,30 @@
+/* Mode performance : supprime les flous (gros coût GPU) et compense le contraste */
+body.perf .chrono,
+body.perf header.top.float .np,
+body.perf header.top.float .tbtn,
+body.perf .bubble,
+body.perf .nav,
+body.perf .volw,
+body.perf .help,
+body.perf .spill,
+body.perf .qmenu,
+body.perf .confirm,
+body.perf .fmenu,
+body.perf .panel,
+body.perf .slot .dl,
+body.perf .pb,
+body.perf .welcome{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.perf .panel,body.perf .chrono,body.perf header.top.float .np,body.perf header.top.float .tbtn{background:var(--surface)}
+body.perf .welcome,body.perf .help,body.perf .confirm{background:rgba(6,6,12,.88)}
+
+/* Badge FPS à gauche du bouton paramètres, même hauteur que les boutons */
+#fpsBadge{display:none;align-items:center;justify-content:center;min-width:64px;height:46px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font:600 12px var(--disp);color:var(--soft);letter-spacing:.06em;text-transform:uppercase;font-variant-numeric:tabular-nums;flex:none;margin-left:auto}
+#fpsBadge.on{display:inline-flex}
+#fpsBadge.on + #settb{margin-left:0}
+#fpsBadge b{color:var(--text);font-weight:700;margin-right:4px;font-size:14px;letter-spacing:0}
+
+/* Infobulle en capsule */
+.tip{position:fixed;z-index:1000;pointer-events:none;padding:6px 12px;border-radius:999px;background:var(--surface);color:var(--text);border:1px solid var(--border);font:600 10.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.22);opacity:0;transform:translateY(-4px);transition:opacity .16s ease,transform .16s ease}
+.tip.on{opacity:1;transform:translateY(0)}
+.tip.up{transform:translateY(4px)}
+.tip.up.on{transform:translateY(0)}

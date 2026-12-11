@@ -15,14 +15,29 @@
 .subtabs button{position:relative;flex:1;border:0;background:none;border-radius:10px;padding:7px 4px;color:var(--muted);font-weight:500;font-size:13px;transition:background .25s,color .25s}
 .subtabs button[aria-selected=true]{color:var(--acc)}
 .subtabs .ind{position:absolute;top:3px;bottom:3px;left:0;border-radius:10px;background:color-mix(in srgb,var(--acc) 12%,var(--surface));box-shadow:0 1px 3px rgba(0,0,0,.1),0 0 0 1px color-mix(in srgb,var(--acc) 40%,var(--border));pointer-events:none}
-.subtabs.go .ind{transition:translate .32s cubic-bezier(.4,0,.2,1),width .32s cubic-bezier(.4,0,.2,1)}
+.subtabs.go .ind{transition:translate .42s cubic-bezier(.22,.61,.36,1),width .42s cubic-bezier(.22,.61,.36,1)}
 .subtabs button:not([aria-selected=true]):hover{color:var(--acc)}
+/* Onglets avec icônes : actif affiche icône + texte, inactifs icône seule.
+   Les boutons changent de taille instantanément (display:none sur le texte des inactifs)
+   pour que l'indicateur .ind suive une mesure finale propre. Le texte de l'actif entre
+   en douceur par animation pour garder un rendu fluide. */
+.subtabs.icn{gap:4px}
+.subtabs.icn button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:7px 14px;flex:0 0 auto;min-width:40px;transition:color .25s ease}
+.subtabs.icn button[aria-selected=true]{flex:1 1 auto}
+.subtabs.icn button svg.i{width:18px;height:18px;flex:none;transition:transform .32s cubic-bezier(.22,.61,.36,1)}
+.subtabs.icn button[aria-selected=true] svg.i{transform:scale(1.04)}
+.subtabs.icn button .t{white-space:nowrap}
+.subtabs.icn button:not([aria-selected=true]) .t{display:none}
+.subtabs.icn button[aria-selected=true] .t{animation:subtab-in .34s cubic-bezier(.22,.61,.36,1) both}
+@keyframes subtab-in{from{opacity:0;transform:translateX(-6px);letter-spacing:-.02em}to{opacity:1;transform:none;letter-spacing:normal}}
+@media (prefers-reduced-motion:reduce){.subtabs.icn button[aria-selected=true] .t{animation:none}.subtabs.go .ind{transition:none}}
 .group{background:color-mix(in srgb,var(--surface) 70%,transparent);border:1px solid var(--border);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
 .group .btn{background:var(--surface)}
 .group .btn.on{background:color-mix(in srgb,var(--acc) 10%,var(--surface))}
 .group .slot{background:var(--surface)}
 .group .game{background:var(--surface)}
 .group h3{margin:0;font:600 11px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}
+.group h4.subh{margin:16px 0 8px;font:600 10.5px var(--disp);letter-spacing:.09em;text-transform:uppercase;color:var(--soft)}
 .hint{margin:0;color:var(--muted);font-size:12px}
 .wprev{height:64px;border-radius:12px;border:1px dashed var(--border);background:var(--surface) center/cover no-repeat;display:grid;place-items:center;color:var(--muted);font-size:12px}
 /* bibliothèque et palette */
@@ -44,7 +59,9 @@ details.sec summary{cursor:pointer;font:600 11px var(--disp);letter-spacing:.09e
 .pal[aria-pressed=true]{box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--text)}
 .cust{display:flex;gap:8px;align-items:center}
 .cust input[type=color]{width:38px;height:32px;padding:0;border:1px solid var(--border);border-radius:9px;background:var(--surface2);cursor:pointer}
-.cust span{color:var(--muted);font-size:12px;flex:1}
+.cust input[type=text]{flex:1;min-width:0;height:32px;padding:0 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface2);color:var(--text);font:500 12px var(--ui)}
+.cust input[type=text]::placeholder{color:var(--muted)}
+.cust input[type=text]:focus{outline:2px solid var(--acc);outline-offset:1px;border-color:transparent}
 .opt{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .opt span{flex:1;color:var(--soft)}
 .opt small{display:block;color:var(--muted);font-size:12px}
